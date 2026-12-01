@@ -1,7 +1,7 @@
 # Set up rate limiting. Create a "zone", a 1MB history of IP addresses
 # that have made requests. On average, they should be making no more than
 # 1 request per second.
-limit_req_zone $binary_remote_addr zone=one:1m rate=1r/s;
+limit_req_zone $binary_remote_addr zone=one:1m rate=10r/s;
 
 server {
     root /var/www/blog-website/html;
@@ -13,7 +13,7 @@ server {
     access_log /var/log/nginx/brandonrohrer.com/access.log;
 	error_log /var/log/nginx/brandonrohrer.com/error.log;
 
-    limit_req zone=one burst=10 nodelay;
+    limit_req zone=one burst=20 nodelay;
     limit_req_status 429;
 
     # Do some blocking for security
